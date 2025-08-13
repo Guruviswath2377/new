@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guru Viswath | Iron Man Portfolio</title>
+  <!-- Bootstrap 5 CSS only -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons (CSS only) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root{
+      --iron-red:#9b111e;       /* deep red */
+      --iron-red-dark:#6f0c14;  /* darker red */
+      --iron-gold:#d4af37;      /* metallic gold */
+      --iron-black:#0e0e10;     /* near black */
+      --arc-cyan:#00e5ff;       /* arc reactor glow */
+      --text-muted:#b9b9c3;
+    }
+
+    html{ scroll-behavior:smooth; }
+
+    body{
+      background: radial-gradient(1200px 800px at 110% -10%, rgba(0,229,255,0.08), transparent 60%),
+                  radial-gradient(900px 600px at -20% 120%, rgba(212,175,55,0.06), transparent 60%),
+                  linear-gradient(180deg, var(--iron-black), #181820 70%, #101015);
+      color:#eee;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+
+    /* ---------- NAV (no JS) ---------- */
+    .brand-mark{
+      font-weight:800; letter-spacing:1px; color:var(--iron-gold);
+    }
+    .nav-link{ color:#e8e8e8; }
+    .nav-link:hover{ color:var(--iron-gold); }
+    .nav-pills .nav-link.active{ background:var(--iron-red); }
+
+    .navbar{
+      background: linear-gradient(180deg, rgba(15,15,20,0.9), rgba(15,15,20,0.6));
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(212,175,55,0.25);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      position:relative;
+      min-height: 92vh;
+      display:flex; align-items:center;
+      overflow:hidden;
+    }
+    .hero h1{
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight:800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .hero .lead{ color:#ddd; }
+
+    /* Arc reactor background (pure CSS) */
+    .arc-wrap{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+    .arc{
+      --size: min(62vmin, 560px);
+      width: var(--size); height: var(--size);
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0,229,255,0.35) 0 12%, rgba(0,229,255,0.06) 22%, transparent 23%),
+        conic-gradient(from 0deg, rgba(212,175,55,0.12), rgba(212,175,55,0.0) 20%, rgba(212,175,55,0.12) 40%, rgba(212,175,55,0.0) 60%, rgba(212,175,55,0.12) 80%, rgba(212,175,55,0.0));
+      box-shadow:
+        0 0 35px 10px rgba(0,229,255,0.12) inset,
+        0 0 80px rgba(0,229,255,0.25);
+      border: 6px solid rgba(0,229,255,0.25);
+      position:relative;
+      animation: pulse 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(0,229,255,0.25));
+    }
+    .arc::before, .arc::after{
+      content:""; position:absolute; inset:10%; border-radius:50%;
+    }
+    .arc::before{
+      border: 2px dashed rgba(212,175,55,0.35);
+      filter: drop-shadow(0 0 10px rgba(212,175,55,0.25));
+      animation: spin 18s linear infinite;
+    }
+    .arc::after{
+      inset:22%; border: 10px solid rgba(0,229,255,0.12); box-shadow: inset 0 0 40px rgba(0,229,255,0.25);
+    }
+    @keyframes pulse{ 0%,100%{ transform: scale(0.985);} 50%{ transform: scale(1);} }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    /* Subtle helmet silhouette inside arc (geometric) */
+    .helmet{
+      position:absolute; width:46%; aspect-ratio: 1/1.2; top:27%; left:27%;
+      background: linear-gradient(180deg, #b41a21, #6f0c14 60%);
+      clip-path: polygon(50% 0%, 83% 12%, 92% 28%, 88% 48%, 75% 72%, 25% 72%, 12% 48%, 8% 28%, 17% 12%);
+      border: 2px solid rgba(212,175,55,0.6);
+      box-shadow: inset 0 0 14px rgba(212,175,55,0.35);
+      opacity: .75;
+    }
+    .helmet::before, .helmet::after{
+      content:""; position:absolute; top:36%; width:26%; height:12%; background: rgba(0,229,255,0.6);
+      box-shadow: 0 0 12px rgba(0,229,255,0.75), inset 0 0 10px rgba(0,229,255,0.6);
+    }
+    .helmet::before{ left:14%; }
+    .helmet::after{ right:14%; }
+
+    /* CTA buttons */
+    .btn-iron{
+      background: linear-gradient(180deg, var(--iron-gold), #b6912a);
+      color:#1a1a1a; border: none; font-weight:700; letter-spacing:.4px;
+      box-shadow: 0 6px 18px rgba(212,175,55,0.3);
+    }
+    .btn-iron:hover{ filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline-arc{
+      border:2px solid var(--arc-cyan); color:#eaffff;
+      box-shadow: 0 0 14px rgba(0,229,255,0.2);
+    }
+    .btn-outline-arc:hover{ background:rgba(0,229,255,0.12); }
+
+    /* Section shells */
+    section{ padding: 90px 0; position:relative; }
+    .section-title{
+      text-transform: uppercase; letter-spacing:1.2px; font-weight:800; color:var(--iron-gold);
+      border-left:4px solid var(--iron-gold); padding-left:.75rem;
+    }
+
+    /* Cards */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(212,175,55,0.22);
+      border-radius: 18px; color:#eaeaf2;
+    }
+
+    /* Skill pills */
+    .skill{ display:inline-block; padding:.45rem .75rem; border:1px solid rgba(212,175,55,0.35); border-radius:999px; margin:.25rem; font-size:.92rem; }
+
+    /* Timeline */
+    .timeline{ border-left:2px solid rgba(212,175,55,0.35); padding-left:1rem; }
+    .timeline .dot{ width:12px; height:12px; border-radius:50%; background:var(--iron-gold); display:inline-block; margin-right:.5rem; box-shadow: 0 0 12px rgba(212,175,55,0.5); }
+
+    /* Footer */
+    footer{ border-top:1px solid rgba(212,175,55,0.25); background: #0b0b0e; color:#cfcfe0; }
+
+    /* Responsive helpers */
+    @media (max-width: 991px){
+      .arc{ --size: 74vmin; }
+      .helmet{ opacity:.65; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Static Navbar (no collapse JS used) -->
+  <nav class="navbar py-3 fixed-top">
+    <div class="container">
+      <div class="d-flex align-items-center w-100">
+        <a class="navbar-brand brand-mark me-4" href="#home">GURU VISWATH</a>
+        <ul class="nav nav-pills ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="arc-wrap">
+      <div class="arc">
+        <div class="helmet"></div>
+      </div>
+    </div>
+    <div class="container position-relative" style="z-index:1;">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="badge bg-danger-subtle text-light border border-warning-subtle" style="background:linear-gradient(180deg, rgba(155,17,30,0.6), rgba(111,12,20,0.6)); border-color: rgba(212,175,55,0.35)!important;">Iron Man Theme</span>
+          <h1 class="mt-3">Software Engineer — Full Stack & Cloud</h1>
+          <p class="lead">I build robust, secure and scalable apps. Inspired by Stark tech — grounded in clean code.</p>
+          <div class="d-flex gap-3 mt-4">
+            <a class="btn btn-iron px-4 py-2" href="#projects"><i class="bi bi-rocket-takeoff me-2"></i>View Projects</a>
+            <a class="btn btn-outline-arc px-4 py-2" href="#resume"><i class="bi bi-file-earmark-person me-2"></i>Resume</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title mb-4">About</h2>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card p-4 p-md-5">
+    <p class="mb-0">
+      A passionate and versatile software developer with hands-on experience in Java, Python, JavaScript, and C, and expertise in building full-stack applications using AngularJS, HTML5, CSS3, Node.js, and .NET. Skilled in database design and management using SQL Server and Azure SQL, and experienced in cloud platforms like AWS and Azure, including data engineering tools such as Azure Data Factory, Synapse, and Databricks.
+    </p>
+    <p class="mt-3 mb-0">
+      Proficient in DevOps practices with Azure DevOps pipelines, ETL and data pipeline development, and testing frameworks like JUnit 5 alongside manual testing methodologies. Strong background in Agile methodologies and SDLC, with additional expertise in Power BI for dashboards, KPIs, and reporting.
+    </p>
+    <p class="mt-3 mb-0">
+      Committed to delivering scalable, secure, and efficient solutions while continuously learning emerging technologies in software development and cloud-based data engineering.
+    </p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-3"><i class="bi bi-award me-2"></i><strong>Certifications</strong></div>
+            <ul class="mb-0 ps-3">
+              <li>Cisco Certified Network Associate (CCNA)</li>
+              <li>Python Full Stack Development</li>
+              <li>Machine Learning through Python</li>
+                    <li>Oracle Certified Associate (OCA) Java SE 8/11</li>
+      <li>Oracle Certified Professional (OCP) Java SE 11</li>
+      <li>Python Institute – PCEP (Certified Entry-Level Python Programmer)</li>
+      <li>Microsoft: JavaScript Certification via Microsoft Learn</li>
+      <li>FreeCodeCamp: Front-End Development Certification</li>
+      <li>Microsoft Learn: C# Fundamentals</li>
+      <li>AWS Certified Solutions Architect – Associate</li>
+      <li>Microsoft Certified: Data Analyst Associate (PL-300)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title mb-4">Skills</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <h5 class="text-warning">Languages</h5>
+            <div>
+              <span class="skill">Java</span>
+              <span class="skill">Python</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">C</span>
+            </div>
+            <h5 class="text-warning mt-4">Frontend</h5>
+            <div>
+              <span class="skill">AngularJS</span>
+              <span class="skill">HTML5</span>
+              <span class="skill">CSS3</span>
+            </div>
+            <h5 class="text-warning mt-4">Backend & Tools</h5>
+            <div>
+              <span class="skill">Node.js</span>
+              <span class="skill">C#</span>
+              <span class="skill">.NET (learning)</span>
+              <span class="skill">SQL</span>
+              <span class="skill">JUnit 5</span>
+              <span class="skill">Manual Testing</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <h5 class="text-warning">Cloud & Data</h5>
+            <div>
+              <span class="skill">AWS (EC2, S3)</span>
+              <span class="skill">Azure Data Factory</span>
+              <span class="skill">Azure Synapse</span>
+              <span class="skill">Azure Databricks</span>
+              <span class="skill">Azure SQL</span>
+              <span class="skill">Azure Data Lake</span>
+              <span class="skill">Event Hub</span>
+              <span class="skill">Azure Functions</span>
+              <span class="skill">Git</span>
+              <span class="skill">Power BI</span>
+              <span class="skill">Azure DevOps Pipelines</span>
+              <span class="skill">ETL & Data Pipelines</span>
+            </div>
+            <h5 class="text-warning mt-4">Practices</h5>
+            <div>
+              <span class="skill">Agile Methodology</span>
+              <span class="skill">SDLC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title mb-4">Projects</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-2"><i class="bi bi-eye me-2"></i><h5 class="mb-0">Object Detection with Speech (TTS)</h5></div>
+            <p class="mb-1"><strong>Role:</strong> Team Member (4)</p>
+            <p class="mb-2">Integrated speech recognition with object detection: speak the target, detect in live images, and read results aloud. Built to improve accessibility and human-computer interaction.</p>
+            <div class="small text-secondary">Stack: Python • CV • TTS • Speech Recognition</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+  <div class="card p-4 h-100">
+    <div class="d-flex align-items-center mb-2">
+      <i class="bi bi-shield-check me-2"></i>
+      <h5 class="mb-0">Integrity Checker</h5>
+    </div>
+    <p class="mb-1"><strong>Role:</strong> Team Member / Developer (1–2)</p>
+    <p class="mb-2">
+      Developed a tool to verify the integrity of files by computing and comparing hash values.
+      Implemented features to detect unauthorized changes or corruption in files.
+      Used Python/Java for hashing algorithms and automated verification.
+      Enhanced data security by ensuring file authenticity and reliability.
+    </p>
+    <div class="small text-secondary">
+      Stack: Python • Java • Hashing • File Security
+    </div>
+  </div>
+</div>
+<div class="col-md-6">
+  <div class="card p-4 h-100">
+    <div class="d-flex align-items-center mb-2">
+      <i class="bi bi-heart-pulse me-2"></i>
+      <h5 class="mb-0">Companion App – Mental Health Tracker</h5>
+    </div>
+    <p class="mb-1"><strong>Role:</strong> Developer / Team Member (1–2)</p>
+    <p class="mb-2">
+      Developed a mental health tracking app using Flutter for cross-platform UI and Firebase for backend services.
+      Allows users to log moods, track habits, and monitor mental wellness over time.
+      Implemented data storage, authentication, and real-time updates using Firebase.
+      Designed an intuitive and interactive UI to encourage regular user engagement.
+    </p>
+    <div class="small text-secondary">
+      Stack: Flutter • Firebase • Cross-platform Development • UI/UX
+    </div>
+  </div>
+</div>
+
+        <div class="col-md-6">
+  <div class="card p-4 h-100">
+    <div class="d-flex align-items-center mb-2">
+      <i class="bi bi-key me-2"></i>
+      <h5 class="mb-0">Test Password Strength</h5>
+    </div>
+    <p class="mb-1"><strong>Role:</strong> Team Member / Developer (1–2)</p>
+    <p class="mb-2">
+      Developed a tool to evaluate the strength of passwords based on length, character variety, and complexity.
+      Implemented real-time feedback to guide users in creating secure passwords.
+      Used Python/JavaScript to analyze patterns and vulnerabilities.
+      Enhanced cybersecurity awareness by helping users choose stronger passwords.
+    </p>
+    <div class="small text-secondary">
+      Stack: Python • JavaScript • Security • Pattern Analysis
+    </div>
+  </div>
+</div>
+<div class="col-md-6">
+  <div class="card p-4 h-100">
+    <div class="d-flex align-items-center mb-2">
+      <i class="bi bi-sun me-2"></i>
+      <h5 class="mb-0">Photon Drive – IoT-Enabled Solar Hybrid Car</h5>
+    </div>
+    <p class="mb-1"><strong>Role:</strong> Lead Developer (Solo)</p>
+    <p class="mb-2">
+      Developed a compact, solar-powered hybrid vehicle integrating IoT capabilities.
+      Utilized Raspberry Pi Pico W for Bluetooth control and smart lighting features.
+      Designed a custom laser-cut acrylic chassis for a sleek and durable build.
+      Implemented solar and battery charging systems for efficient energy use.
+      Created a custom PCB to streamline wiring and enhance system reliability.
+    </p>
+    <div class="small text-secondary">
+      Stack: IoT • Raspberry Pi Pico W • Bluetooth • PCB Design • Solar & Battery Systems
+    </div>
+  </div>
+
+</div>
+
+        <div class="col-md-6">
+          <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-2"><i class="bi bi-shield-lock me-2"></i><h5 class="mb-0">VAPT on Web-based CRM</h5></div>
+            <p class="mb-1"><strong>Role:</strong> Team Lead (2)</p>
+            <p class="mb-2">Conducted Vulnerability Assessment & Penetration Testing to identify, document and mitigate risks. Focused on data protection, compliance and service continuity.</p>
+            <div class="small text-secondary">Stack: OWASP • Manual Testing • Reporting</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-2"><i class="bi bi-droplet-half me-2"></i><h5 class="mb-0">Shrimp Farm Disease ID (SVM)</h5></div>
+            <p class="mb-1"><strong>Role:</strong> Team Lead (4)</p>
+            <p class="mb-2">Applied Support Vector Machines to detect diseases/viruses in freshwater shrimp farming for early intervention and improved yield.</p>
+            <div class="small text-secondary">Stack: SVM • ML • Data Processing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title mb-4">Experience</h2>
+      <div class="row g-4">
+              <div class="col-lg-6">
+        <div class="card p-4 h-100">
+          <h5 class="mb-1">NPST — Java Developer</h5>
+          <div class="small text-secondary">2024 – 2025</div>
+          <p class="mt-2 mb-2"><em>BMTC Project</em></p>
+          <ul class="mb-0 ps-3">
+            <li>Worked as a Java Developer for NPST from 2024 to 2025.</li>
+            <li>Developed and maintained modules for the BMTC project.</li>
+            <li>Collaborated with cross-functional teams to ensure timely delivery and quality code.</li>
+            <li>Implemented backend logic, optimized performance, and ensured secure application workflows.</li>
+          </ul>
+        </div>
+      </div>
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <h5 class="mb-1">SmartInternz — Online Intern</h5>
+            <div class="small text-secondary">Oct 2023 – Dec 2023</div>
+            <p class="mt-2 mb-2"><em>Web Application Security Assessment using VAPT</em></p>
+            <ul class="mb-0 ps-3">
+              <li>Conducted manual testing and designed test cases to identify vulnerabilities.</li>
+              <li>Assessed security using OWASP standards and documented issues.</li>
+              <li>Collaborated with team to track fixes and improve overall security posture.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <h5 class="mb-1">Brain o Vision Solutions (India) Pvt. Ltd — Online Intern</h5>
+            <div class="small text-secondary">Apr 2023 – Jun 2023</div>
+            <p class="mt-2 mb-2"><em>Amazon Web Services</em></p>
+            <ul class="mb-0 ps-3">
+              <li>Created and managed EC2 instances on Linux and Windows.</li>
+              <li>Configured security groups and managed cloud infrastructure.</li>
+              <li>Practiced deployments and agile workflows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title mb-4">Education</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <h5 class="mb-1">B.Tech — CSE</h5>
+            <div class="small text-secondary">Seshadri Rao Gudlavalleru Engineering College</div>
+            <div class="small text-secondary">2020 – 2024</div>
+            <div class="mt-2"><span class="badge text-dark" style="background:var(--iron-gold);">CGPA: 8.19/10</span></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <h5 class="mb-1">Intermediate — MPC</h5>
+            <div class="small text-secondary">Sri New Vision Jr College, Gudivada</div>
+            <div class="small text-secondary">2018 – 2020</div>
+            <div class="mt-2"><span class="badge text-dark" style="background:var(--iron-gold);">CGPA: 9.88/10</span></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <h5 class="mb-1">SSC</h5>
+            <div class="small text-secondary">Narayana English Medium High School, Gudivada</div>
+            <div class="small text-secondary">2017 – 2018</div>
+            <div class="mt-2"><span class="badge text-dark" style="background:var(--iron-gold);">CGPA: 10/10</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="container">
+      <h2 class="section-title mb-4">Resume</h2>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-8">
+          <div class="card p-4 p-md-5 h-100">
+            <h5 class="mb-3"><i class="bi bi-person-badge me-2"></i>Profile Summary</h5>
+            <p class="mb-4">Full‑stack developer with interest in Cloud, Security and Data Engineering. Comfortable across Java/Python/JS, CI/CD on Azure DevOps, and building data pipelines on Azure.</p>
+            <h6 class="text-warning">Highlights</h6>
+            <ul class="ps-3 mb-0">
+              <li>Hands‑on with AWS EC2, Azure Synapse, Databricks, ADF and Functions.</li>
+              <li>Experience with OWASP‑guided VAPT activities and reporting.</li>
+              <li>Power BI dashboards and KPIs for insight‑driven decisions.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card p-4 h-100 d-flex justify-content-between">
+            <div>
+              <div class="d-flex align-items-center mb-2"><i class="bi bi-download me-2"></i><strong>Download</strong></div>
+              <p class="small text-secondary">Export a PDF resume for recruiters.</p>
+            </div>
+            <div>
+              <!-- Place your actual resume file path when deploying -->
+              <a class="btn btn-iron w-100 mb-2" href="resume.pdf" download>
+                <i class="bi bi-filetype-pdf me-2"></i>Download PDF
+              </a>
+              <a class="btn btn-outline-arc w-100" href="#contact">
+                <i class="bi bi-envelope-at me-2"></i>Contact Me
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title mb-4">Contact</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-1"><i class="bi bi-envelope me-2"></i><strong>Email</strong></div>
+            <a class="link-light" href="mailto:guruviswath23@gmail.com">guruviswath23@gmail.com</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-1"><i class="bi bi-telephone me-2"></i><strong>Phone</strong></div>
+            <a class="link-light" href="tel:+917780171763">+91 77801 71763</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-1"><i class="bi bi-linkedin me-2"></i><strong>LinkedIn</strong></div>
+            <a class="link-light" href="https://www.linkedin.com/in/guru-viswath23" target="_blank" rel="noopener">linkedin.com/in/guru-viswath23</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+      <div class="small">© <span id="y">2025</span> Guru Viswath • Built with HTML5, CSS3 & Bootstrap 5 (No JS)</div>
+      <div class="small text-secondary">Theme: Iron Man — arc reactor glow & gold accents</div>
+    </div>
+  </footer>
+
+  <!-- No JS included per requirement -->
+</body>
+</html>
